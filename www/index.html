@@ -6,29 +6,29 @@
 <title>Hamster Empire</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-tap-highlight-color:transparent;font-family:sans-serif}
-body{background:#0f111a;color:#fff;height:100vh;display:flex;flex-direction:column;overflow:hidden}
+body{background:radial-gradient(circle at 50% 18%,#6a1b9a 0%,#240b36 48%,#0f0518 100%);color:#fff;height:100vh;display:flex;flex-direction:column;overflow:hidden}
 .top{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px 14px 6px}
-.box{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:8px 4px;text-align:center}
-.lbl{font-size:10px;color:#8b92a8;margin-bottom:3px}
-.val{font-size:13px;font-weight:800;color:#f5b921}
-.bal{text-align:center;font-size:38px;font-weight:900;margin:10px 0}
+.box{background:rgba(255,255,255,.1);backdrop-filter:blur(10px);border:1px solid rgba(255,215,0,.28);border-radius:14px;padding:8px 4px;text-align:center;box-shadow:0 4px 15px rgba(0,0,0,.25)}
+.lbl{font-size:10px;color:#e0c3fc;margin-bottom:3px}
+.val{font-size:13px;font-weight:800;color:#ffd700}
+.bal{text-align:center;font-size:40px;font-weight:900;margin:10px 0;text-shadow:0 0 22px rgba(255,215,0,.55)}
 .bar-wrap{padding:0 20px 10px}
-.bar-bg{height:8px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden}
-.bar-fill{height:100%;width:0%;background:linear-gradient(90deg,#5b6cff,#f5b921)}
+.bar-bg{height:9px;background:rgba(255,255,255,.14);border-radius:99px;overflow:hidden;border:1px solid rgba(255,255,255,.15)}
+.bar-fill{height:100%;width:0%;background:linear-gradient(90deg,#ff007f,#ff8c00,#ffd700);transition:width .2s}
 .scr{flex:1;display:none;flex-direction:column;overflow-y:auto;padding:0 14px 90px}
 .scr.act{display:flex}
 .tap-box{flex:1;display:flex;align-items:center;justify-content:center}
-.ring{width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,#2a356e,#0f111a 75%);border:4px solid #5b6cff;box-shadow:0 0 40px rgba(91,108,255,.4);display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;transition:transform .07s}
+.ring{width:235px;height:235px;border-radius:50%;background:radial-gradient(circle,#ff8c00 0%,#8e2de2 62%,#240b36 100%);border:4px solid #ffd700;box-shadow:0 0 50px rgba(255,140,0,.6),inset 0 0 30px rgba(255,215,0,.45);display:flex;align-items:center;justify-content:center;font-size:118px;cursor:pointer;transition:transform .07s}
 .ring:active{transform:scale(.92)}
-.nrg{display:flex;justify-content:space-between;padding:8px;font-weight:800;font-size:15px}
+.nrg{display:flex;justify-content:space-between;padding:8px;font-weight:800;font-size:15px;text-shadow:0 2px 8px rgba(0,0,0,.5)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px;cursor:pointer}
-.card.ok{border-color:#f5b921}
-.nav{position:fixed;bottom:12px;left:14px;right:14px;height:62px;background:#181b29;border:1px solid rgba(255,255,255,.15);border-radius:18px;display:grid;grid-template-columns:repeat(3,1fr);padding:5px}
-.nbtn{background:none;border:none;color:#8b92a8;font-size:12px;font-weight:700;border-radius:12px;cursor:pointer}
-.nbtn.act{background:rgba(91,108,255,.3);color:#fff}
-.flt{position:fixed;font-size:24px;font-weight:900;color:#f5b921;pointer-events:none;animation:up .7s forwards}
-@keyframes up{to{opacity:0;transform:translateY(-80px)}}
+.card{background:rgba(255,255,255,.1);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px;cursor:pointer}
+.card.ok{border-color:#ffd700;background:rgba(255,215,0,.12);box-shadow:0 0 14px rgba(255,215,0,.2)}
+.nav{position:fixed;bottom:12px;left:14px;right:14px;height:62px;background:rgba(36,11,54,.92);backdrop-filter:blur(12px);border:1px solid rgba(255,215,0,.3);border-radius:18px;display:grid;grid-template-columns:repeat(3,1fr);padding:5px}
+.nbtn{background:none;border:none;color:#d8b4e2;font-size:12px;font-weight:700;border-radius:12px;cursor:pointer}
+.nbtn.act{background:linear-gradient(135deg,#ff007f,#ff8c00);color:#fff;box-shadow:0 4px 12px rgba(255,0,127,.4)}
+.flt{position:fixed;font-size:26px;font-weight:900;color:#ffd700;text-shadow:0 0 12px rgba(255,140,0,.9);pointer-events:none;animation:up .7s forwards}
+@keyframes up{to{opacity:0;transform:translateY(-85px) scale(1.2)}}
 </style>
 </head>
 <body>
@@ -41,8 +41,8 @@ body{background:#0f111a;color:#fff;height:100vh;display:flex;flex-direction:colu
 <div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" id="v-bar"></div></div></div>
 
 <div class="scr act" id="s-1">
-  <div class="tap-box"><div class="ring" id="btn-tap"><img src="hamster.png" style="width:100%;height:100%;object-fit:cover;border-radius:50%;pointer-events:none;"></div></div>
-  <div class="nrg"><div>⚡ <span id="v-nrg">1000</span> / <span id="v-max">1000</span></div><div style="color:#8b92a8">Hamster Empire</div></div>
+  <div class="tap-box"><div class="ring" id="btn-tap">🐹</div></div>
+  <div class="nrg"><div>⚡ <span id="v-nrg">1000</span> / <span id="v-max">1000</span></div><div style="color:#ffd700">Hamster Empire</div></div>
 </div>
 <div class="scr" id="s-2"><div class="grid" id="list-mine"></div></div>
 <div class="scr" id="s-3"><div class="grid" id="list-boost"></div></div>
@@ -83,14 +83,14 @@ function buyB(t){
 function rMine(){
   document.getElementById('list-mine').innerHTML=mines.map((m,i)=>{
     let cost=Math.floor(m.c*Math.pow(1.45,d.u[i]));
-    return `<div class="card ${d.c>=cost?'ok':''}" onclick="buyM(${i})"><b>${m.n}</b><br><small style="color:#8b92a8">+${m.p}/ч • ур.${d.u[i]}</small><br><span style="color:#f5b921">🪙 ${cost}</span></div>`;
+    return `<div class="card ${d.c>=cost?'ok':''}" onclick="buyM(${i})"><b>${m.n}</b><br><small style="color:#e0c3fc">+${m.p}/ч • ур.${d.u[i]}</small><br><span style="color:#ffd700">🪙 ${cost}</span></div>`;
   }).join('');
 }
 function rBoost(){
   let c1=Math.floor(200*Math.pow(2.2,d.b[0]-1)),c2=Math.floor(250*Math.pow(2.2,d.b[1]-1));
   document.getElementById('list-boost').innerHTML=
-    `<div class="card ${d.c>=c1?'ok':''}" onclick="buyB(0)"><b>Multitap</b><br><small style="color:#8b92a8">+1 за тап • ур.${d.b[0]}</small><br><span style="color:#f5b921">🪙 ${c1}</span></div>`+
-    `<div class="card ${d.c>=c2?'ok':''}" onclick="buyB(1)"><b>Энергия</b><br><small style="color:#8b92a8">+500 лимит • ур.${d.b[1]}</small><br><span style="color:#f5b921">🪙 ${c2}</span></div>`;
+    `<div class="card ${d.c>=c1?'ok':''}" onclick="buyB(0)"><b>Multitap</b><br><small style="color:#e0c3fc">+1 за тап • ур.${d.b[0]}</small><br><span style="color:#ffd700">🪙 ${c1}</span></div>`+
+    `<div class="card ${d.c>=c2?'ok':''}" onclick="buyB(1)"><b>Энергия</b><br><small style="color:#e0c3fc">+500 лимит • ур.${d.b[1]}</small><br><span style="color:#ffd700">🪙 ${c2}</span></div>`;
 }
 function tab(n,el){
   [1,2,3].forEach(i=>document.getElementById('s-'+i).classList.toggle('act',i===n));
