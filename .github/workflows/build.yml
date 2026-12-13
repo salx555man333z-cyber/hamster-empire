@@ -26,9 +26,12 @@ jobs:
       - name: Initialize Capacitor and Android
         run: |
           npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/assets
           npx cap init "Hamster Empire" "com.hamster.empire" --web-dir www
           npx cap add android
+          mkdir -p assets
+          python3 -c "from PIL import Image; Image.open('icon.png').convert('RGBA').resize((1024, 1024)).save('assets/icon.png')" || cp icon.png assets/icon.png
+          npx capacitor-assets generate --android
           npx cap copy android
 
       - name: Build Debug APK
