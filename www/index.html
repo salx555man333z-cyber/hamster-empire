@@ -2,113 +2,116 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Hamster Empire</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  body { background: radial-gradient(circle at 50% 15%, #232946 0%, #0d0f17 80%); color: #fff; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
-  .top-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 14px 14px 6px; }
-  .stat-box { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 8px 4px; text-align: center; }
-  .stat-label { font-size: 10px; color: #8b92a8; margin-bottom: 3px; font-weight: 600; }
-  .stat-val { font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 4px; }
-  .coin-dot { width: 13px; height: 13px; background: radial-gradient(circle at 30% 30%, #ffe57f, #d48806); border-radius: 50%; display: inline-block; }
-  .balance-area { text-align: center; margin: 8px 0 4px; }
-  .balance-row { display: flex; align-items: center; justify-content: center; gap: 10px; }
-  .coin-big { width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #fff099, #f5b921 60%, #b87400); border: 2px solid #ffe57f; box-shadow: 0 0 18px rgba(245,185,33,0.5); display: flex; align-items: center; justify-content: center; font-weight: 900; color: #6e4200; font-size: 18px; }
-  #balance { font-size: 38px; font-weight: 900; }
-  .league-wrap { padding: 4px 20px 10px; }
-  .league-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 5px; color: #d0d6e8; }
-  .progress-bg { height: 8px; background: rgba(255,255,255,0.08); border-radius: 99px; overflow: hidden; }
-  .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #5b6cff, #b85bff, #f5b921); border-radius: 99px; transition: width 0.2s; }
-  .screen { flex: 1; display: none; flex-direction: column; overflow-y: auto; padding: 0 14px 90px; }
-  .screen.active { display: flex; }
-  .tap-zone { flex: 1; display: flex; align-items: center; justify-content: center; }
-  .hamster-ring { width: 245px; height: 245px; border-radius: 50%; background: radial-gradient(circle, rgba(91,108,255,0.4) 0%, rgba(13,15,23,0.95) 72%); border: 4px solid rgba(91,108,255,0.65); box-shadow: 0 0 45px rgba(91,108,255,0.4), inset 0 0 25px rgba(91,108,255,0.45); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.07s; }
-  .hamster-ring:active { transform: scale(0.93); }
-  .energy-bar { display: flex; justify-content: space-between; align-items: center; padding: 8px 6px 0; font-weight: 800; font-size: 15px; }
-  .float-num { position: fixed; font-size: 26px; font-weight: 900; color: #fff; text-shadow: 0 2px 10px rgba(245,185,33,0.8); pointer-events: none; animation: floatUp 0.8s ease-out forwards; z-index: 999; }
-  @keyframes floatUp { 0% { opacity: 1; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(-90px) scale(1.25); } }
-  .section-title { font-size: 15px; font-weight: 800; margin: 8px 0 12px; color: #e4e8f7; }
-  .cards-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-  .upgrade-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; }
-  .upgrade-card.affordable { border-color: rgba(245,185,33,0.55); background: rgba(245,185,33,0.06); }
-  .card-top { display: flex; gap: 9px; align-items: center; margin-bottom: 10px; }
-  .card-icon { font-size: 24px; width: 40px; height: 40px; background: rgba(255,255,255,0.07); border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  .card-name { font-size: 13px; font-weight: 700; line-height: 1.2; }
-  .card-profit { font-size: 11px; color: #8b92a8; margin-top: 3px; }
-  .card-profit span { color: #fff; font-weight: 700; }
-  .card-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 8px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 800; }
-  .price-tag { color: #f5b921; display: flex; align-items: center; gap: 4px; }
-  .nav-bar { position: fixed; bottom: 12px; left: 14px; right: 14px; height: 64px; background: rgba(22,25,39,0.95); border: 1px solid rgba(255,255,255,0.14); border-radius: 20px; display: grid; grid-template-columns: repeat(3, 1fr); padding: 6px; z-index: 100; }
-  .nav-btn { background: transparent; border: none; color: #8b92a8; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 700; cursor: pointer; }
-  .nav-btn.active { background: rgba(91,108,255,0.28); color: #fff; }
-  .nav-icon { font-size: 19px; }
+*{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-tap-highlight-color:transparent;font-family:sans-serif}
+body{background:#0f111a;color:#fff;height:100vh;display:flex;flex-direction:column;overflow:hidden}
+.top{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px 14px 6px}
+.box{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:8px 4px;text-align:center}
+.lbl{font-size:10px;color:#8b92a8;margin-bottom:3px}
+.val{font-size:13px;font-weight:800;color:#f5b921}
+.bal{text-align:center;font-size:38px;font-weight:900;margin:10px 0}
+.bar-wrap{padding:0 20px 10px}
+.bar-bg{height:8px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden}
+.bar-fill{height:100%;width:0%;background:linear-gradient(90deg,#5b6cff,#f5b921)}
+.scr{flex:1;display:none;flex-direction:column;overflow-y:auto;padding:0 14px 90px}
+.scr.act{display:flex}
+.tap-box{flex:1;display:flex;align-items:center;justify-content:center}
+.ring{width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,#2a356e,#0f111a 75%);border:4px solid #5b6cff;box-shadow:0 0 40px rgba(91,108,255,.4);display:flex;align-items:center;justify-content:center;font-size:110px;cursor:pointer;transition:transform .07s}
+.ring:active{transform:scale(.92)}
+.nrg{display:flex;justify-content:space-between;padding:8px;font-weight:800;font-size:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px;cursor:pointer}
+.card.ok{border-color:#f5b921}
+.nav{position:fixed;bottom:12px;left:14px;right:14px;height:62px;background:#181b29;border:1px solid rgba(255,255,255,.15);border-radius:18px;display:grid;grid-template-columns:repeat(3,1fr);padding:5px}
+.nbtn{background:none;border:none;color:#8b92a8;font-size:12px;font-weight:700;border-radius:12px;cursor:pointer}
+.nbtn.act{background:rgba(91,108,255,.3);color:#fff}
+.flt{position:fixed;font-size:24px;font-weight:900;color:#f5b921;pointer-events:none;animation:up .7s forwards}
+@keyframes up{to{opacity:0;transform:translateY(-80px)}}
 </style>
 </head>
 <body>
-<div id="app"></div>
+<div class="top">
+  <div class="box"><div class="lbl">За тап</div><div class="val">+<span id="v-tap">1</span></div></div>
+  <div class="box"><div class="lbl">Лига</div><div class="val" id="v-lg">Bronze</div></div>
+  <div class="box"><div class="lbl">В час</div><div class="val">+<span id="v-pph">0</span></div></div>
+</div>
+<div class="bal">🪙 <span id="v-bal">0</span></div>
+<div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" id="v-bar"></div></div></div>
+
+<div class="scr act" id="s-1">
+  <div class="tap-box"><div class="ring" id="btn-tap">🐹</div></div>
+  <div class="nrg"><div>⚡ <span id="v-nrg">1000</span> / <span id="v-max">1000</span></div><div style="color:#8b92a8">Hamster Empire</div></div>
+</div>
+<div class="scr" id="s-2"><div class="grid" id="list-mine"></div></div>
+<div class="scr" id="s-3"><div class="grid" id="list-boost"></div></div>
+
+<div class="nav">
+  <button class="nbtn act" onclick="tab(1,this)">🐹 Биржа</button>
+  <button class="nbtn" onclick="tab(2,this)">⛏️ Майнинг</button>
+  <button class="nbtn" onclick="tab(3,this)">🚀 Бусты</button>
+</div>
+
 <script>
-const app = document.getElementById('app');
-app.innerHTML = [
-  '<div class="top-bar">',
-    '<div class="stat-box"><div class="stat-label">Прибыль за тап</div><div class="stat-val"><span class="coin-dot"></span> +<span id="tap-val">1</span></div></div>',
-    '<div class="stat-box"><div class="stat-label">До след. лиги</div><div class="stat-val" id="next-league-req">5K</div></div>',
-    '<div class="stat-box"><div class="stat-label">Прибыль в час</div><div class="stat-val"><span class="coin-dot"></span> +<span id="pph-val">0</span></div></div>',
-  '</div>',
-  '<div class="balance-area"><div class="balance-row"><div class="coin-big">$</div><div id="balance">0</div></div></div>',
-  '<div class="league-wrap"><div class="league-head"><span id="league-name">Bronze &gt;</span><span id="league-step">1 / 7</span></div><div class="progress-bg"><div class="progress-fill" id="league-bar"></div></div></div>',
-  '<div class="screen active" id="screen-exchange">',
-    '<div class="tap-zone"><div class="hamster-ring" id="hamster-btn">',
-      '<svg width="190" height="190" viewBox="0 0 200 200" style="pointer-events:none;filter:drop-shadow(0 10px 16px rgba(0,0,0,0.6))">',
-        '<circle cx="52" cy="52" r="24" fill="#b8621c" stroke="#6e3307" stroke-width="4"/><circle cx="52" cy="52" r="13" fill="#ff9e9e"/>',
-        '<circle cx="148" cy="52" r="24" fill="#b8621c" stroke="#6e3307" stroke-width="4"/><circle cx="148" cy="52" r="13" fill="#ff9e9e"/>',
-        '<ellipse cx="100" cy="112" rx="68" ry="66" fill="#d98236" stroke="#5c2804" stroke-width="4"/>',
-        '<ellipse cx="100" cy="128" rx="48" ry="38" fill="#faebd7"/>',
-        '<path d="M 45 152 Q 100 185 155 152 L 145 178 Q 100 192 55 178 Z" fill="#1b1f33"/>',
-        '<polygon points="100,146 92,162 100,180 108,162" fill="#f5b921"/>',
-        '<rect x="52" y="82" width="42" height="24" rx="7" fill="#0d101c" stroke="#f5b921" stroke-width="3"/>',
-        '<rect x="106" y="82" width="42" height="24" rx="7" fill="#0d101c" stroke="#f5b921" stroke-width="3"/>',
-        '<line x1="94" y1="91" x2="106" y2="91" stroke="#f5b921" stroke-width="4"/>',
-        '<ellipse cx="100" cy="115" rx="9" ry="6" fill="#ff7b89"/>',
-        '<rect x="93" y="124" width="6" height="8" rx="1.5" fill="#fff"/><rect x="101" y="124" width="6" height="8" rx="1.5" fill="#fff"/>',
-        '<path d="M 85 122 Q 100 130 115 122" fill="none" stroke="#5c2804" stroke-width="3" stroke-linecap="round"/>',
-      '</svg>',
-    '</div></div>',
-    '<div class="energy-bar"><div>⚡ <span id="energy-cur">1000</span> / <span id="energy-max">1000</span></div><div style="color:#8b92a8;font-size:12px;">Hamster Empire</div></div>',
-  '</div>',
-  '<div class="screen" id="screen-mine"><div class="section-title">Прокачка бизнеса (Пассивный доход)</div><div class="cards-grid" id="mine-list"></div></div>',
-  '<div class="screen" id="screen-boost"><div class="section-title">Усиления клика и энергии</div><div class="cards-grid" id="boost-list"></div></div>',
-  '<div class="nav-bar">',
-    '<button class="nav-btn active" id="tab-exchange"><span class="nav-icon">🐹</span><span>Биржа</span></button>',
-    '<button class="nav-btn" id="tab-mine"><span class="nav-icon">⛏️</span><span>Майнинг</span></button>',
-    '<button class="nav-btn" id="tab-boost"><span class="nav-icon">🚀</span><span>Бусты</span></button>',
-  '</div>'
-].join('');
-
-let state = JSON.parse(localStorage.getItem('hamster_save_v2')) || {
-  coins: 0, totalEarned: 0, tapPower: 1, energy: 1000, maxEnergy: 1000, energyRegen: 3, pph: 0,
-  upgrades: { fan_tokens: 0, staking: 0, btc_pairs: 0, kyc: 0, marketing: 0, it_team: 0, security: 0, ceo: 0 },
-  boosts: { multitap: 1, energy_limit: 1 }, lastTime: Date.now()
-};
-
-const leagues = [
-  { name: "Bronze", min: 0, next: 5000 },
-  { name: "Silver", min: 5000, next: 25000 },
-  { name: "Gold", min: 25000, next: 100000 },
-  { name: "Platinum", min: 100000, next: 500000 },
-  { name: "Diamond", min: 500000, next: 2000000 },
-  { name: "Master", min: 2000000, next: 10000000 },
-  { name: "Grandmaster", min: 10000000, next: 50000000 }
+let d = JSON.parse(localStorage.getItem('he_v3')) || {c:0,tot:0,tap:1,nrg:1000,max:1000,pph:0,u:[0,0,0,0,0,0],b:[1,1]};
+const mines = [
+  {n:'Фан-токены',c:100,p:120},{n:'Стейкинг',c:350,p:320},
+  {n:'Торговые пары',c:800,p:700},{n:'Реклама',c:2000,p:1600},
+  {n:'IT-Команда',c:5000,p:3800},{n:'Хомяк CEO',c:15000,p:11000}
 ];
+function tapAct(x,y){
+  if(d.nrg<d.tap)return;
+  d.nrg-=d.tap; d.c+=d.tap; d.tot+=d.tap;
+  let f=document.createElement('div'); f.className='flt'; f.textContent='+'+d.tap;
+  f.style.left=(x-15)+'px'; f.style.top=(y-25)+'px'; document.body.appendChild(f);
+  setTimeout(()=>f.remove(),700); upd();
+}
+const bTap=document.getElementById('btn-tap');
+bTap.ontouchstart=e=>{e.preventDefault();for(let t of e.changedTouches)tapAct(t.clientX,t.clientY)};
+bTap.onmousedown=e=>tapAct(e.clientX,e.clientY);
 
-const mineItems = [
-  { id: 'fan_tokens', name: 'Фан-токены', icon: '🪙', baseCost: 100, basePph: 120 },
-  { id: 'staking', name: 'Стейкинг', icon: '📈', baseCost: 350, basePph: 310 },
-  { id: 'btc_pairs', name: 'Торговые пары', icon: '💱', baseCost: 800, basePph: 680 },
-  { id: 'kyc', name: 'Верификация', icon: '🪪', baseCost: 1600, basePph: 1350 },
-  { id: 'marketing', name: 'PR и Реклама', icon: '📣', baseCost: 3200, basePph: 2600 },
-  { id: 'it_team', name: 'IT-Команда', icon: '💻', baseCost: 6500, basePph: 5100 },
-  { id: 'security', name: 'Киберзащита', icon: '🛡️', baseCost: 13000, basePph: 9800 },
-  { id: 'ceo', name: 'Хомяк CEO', icon: '👑', baseCost: 28000, basePph: 22000 }
-];
+function buyM(i){
+  let cost=Math.floor(mines[i].c*Math.pow(1.45,d.u[i]));
+  if(d.c>=cost){d.c-=cost;d.pph+=Math.floor(mines[i].p*Math.pow(1.15,d.u[i]));d.u[i]++;rMine();upd();}
+}
+function buyB(t){
+  if(t===0){let c=Math.floor(200*Math.pow(2.2,d.b[0]-1));if(d.c>=c){d.c-=c;d.b[0]++;d.tap++;}}
+  else{let c=Math.floor(250*Math.pow(2.2,d.b[1]-1));if(d.c>=c){d.c-=c;d.b[1]++;d.max+=500;d.nrg=d.max;}}
+  rBoost();upd();
+}
+function rMine(){
+  document.getElementById('list-mine').innerHTML=mines.map((m,i)=>{
+    let cost=Math.floor(m.c*Math.pow(1.45,d.u[i]));
+    return `<div class="card ${d.c>=cost?'ok':''}" onclick="buyM(${i})"><b>${m.n}</b><br><small style="color:#8b92a8">+${m.p}/ч • ур.${d.u[i]}</small><br><span style="color:#f5b921">🪙 ${cost}</span></div>`;
+  }).join('');
+}
+function rBoost(){
+  let c1=Math.floor(200*Math.pow(2.2,d.b[0]-1)),c2=Math.floor(250*Math.pow(2.2,d.b[1]-1));
+  document.getElementById('list-boost').innerHTML=
+    `<div class="card ${d.c>=c1?'ok':''}" onclick="buyB(0)"><b>Multitap</b><br><small style="color:#8b92a8">+1 за тап • ур.${d.b[0]}</small><br><span style="color:#f5b921">🪙 ${c1}</span></div>`+
+    `<div class="card ${d.c>=c2?'ok':''}" onclick="buyB(1)"><b>Энергия</b><br><small style="color:#8b92a8">+500 лимит • ур.${d.b[1]}</small><br><span style="color:#f5b921">🪙 ${c2}</span></div>`;
+}
+function tab(n,el){
+  [1,2,3].forEach(i=>document.getElementById('s-'+i).classList.toggle('act',i===n));
+  document.querySelectorAll('.nbtn').forEach(b=>b.classList.remove('act')); el.classList.add('act');
+  if(n===2)rMine(); if(n===3)rBoost();
+}
+function upd(){
+  document.getElementById('v-bal').textContent=Math.floor(d.c);
+  document.getElementById('v-tap').textContent=d.tap;
+  document.getElementById('v-pph').textContent=d.pph;
+  document.getElementById('v-nrg').textContent=Math.floor(d.nrg);
+  document.getElementById('v-max').textContent=d.max;
+  let lgs=['Bronze','Silver','Gold','Platinum','Diamond'];
+  let idx=Math.min(4,Math.floor(d.tot/5000));
+  document.getElementById('v-lg').textContent=lgs[idx];
+  document.getElementById('v-bar').style.width=((d.tot%5000)/50)+'%';
+  localStorage.setItem('he_v3',JSON.stringify(d));
+}
+setInterval(()=>{if(d.pph>0){d.c+=d.pph/3600;d.tot+=d.pph/3600;}if(d.nrg<d.max)d.nrg=Math.min(d.max,d.nrg+3);upd();},1000);
+upd();
+</script>
+</body>
+</html>
 
