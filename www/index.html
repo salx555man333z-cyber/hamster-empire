@@ -93,36 +93,39 @@ body.cipher-on{background:radial-gradient(circle at 50% 20%,#8b0000 0%,#2b0000 6
 </div>
 <script>
 const today = new Date().toDateString();
-let d = JSON.parse(localStorage.getItem('he_v10')) || {
+let d = JSON.parse(localStorage.getItem('he_v11')) || {
   c:0, tot:0, tap:1, nrg:1000, max:1000, pph:0,
-  u:[0,0,0,0,0,0,0,0], b:[1,1],
+  u:Array.of(0,0,0,0,0,0,0,0), b:Array.of(1,1),
   last:Date.now(), day:today, freeNrg:2, turboCnt:1,
-  dailyDone:false, cipherDone:false, comboFound:[],
-  skin:'🐹', ownedSkins:['🐹']
+  dailyDone:false, cipherDone:false, comboFound:Array.of(),
+  skin:'🐹', ownedSkins:Array.of('🐹')
 };
 if(d.day !== today){
   d.day = today; d.freeNrg = 2; d.turboCnt = 1;
-  d.dailyDone = false; d.cipherDone = false; d.comboFound = [];
+  d.dailyDone = false; d.cipherDone = false; d.comboFound = Array.of();
 }
-const mines = [
+const mines = Array.of(
   {n:'Фан-токены',ic:'🪙',c:100,p:140},{n:'Стейкинг',ic:'📈',c:350,p:360},
   {n:'Торговые пары',ic:'💱',c:850,p:780},{n:'Верификация',ic:'🪪',c:1700,p:1500},
   {n:'PR и Реклама',ic:'📣',c:3500,p:2900},{n:'IT-Команда',ic:'💻',c:7000,p:5600},
   {n:'Киберзащита',ic:'🛡️',c:14000,p:10500},{n:'Хомяк CEO',ic:'👑',c:30000,p:23000}
-];
-const skins = [
+);
+const skins = Array.of(
   {ic:'🐹',n:'Классик',c:0},{ic:'🕶️',n:'Босс-Хомяк',c:15000},
   {ic:'🤖',n:'Кибер-Хомяк',c:75000},{ic:'👑',n:'Король Империи',c:250000}
-];
-const lgs = [
+);
+const lgs = Array.of(
   {n:'Bronze',min:0,nx:5000},{n:'Silver',min:5000,nx:25000},{n:'Gold',min:25000,nx:100000},
   {n:'Platinum',min:100000,nx:500000},{n:'Diamond',min:500000,nx:2000000},
   {n:'Master',min:2000000,nx:10000000},{n:'Grandmaster',min:10000000,nx:50000000}
-];
+);
 const daySeed = new Date().getDate();
-const secretCombo = [daySeed % 8, (daySeed + 3) % 8, (daySeed + 5) % 8];
+const secretCombo = Array.of(daySeed % 8, (daySeed + 3) % 8, (daySeed + 5) % 8);
 const targetMorse = "- --- .--.";
 let cipherMode = false, morseInput = "", pressStart = 0, morseTimer = null, turboEnd = 0;
+
+function getEl(arr, idx){ return arr.slice(idx, idx + 1).pop(); }
+
 function calcOffline(){
   const now = Date.now();
   const sec = Math.floor((now - d.last) / 1000);
@@ -151,5 +154,3 @@ function beep(freq){
     if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();
     if(actx.state==='suspended')actx.resume();
     let o=actx.createOscillator(),g=actx.createGain();
-    o.type='triangle';o.frequency.setValueAtTime(freq||280,actx.currentTime);
-    o.frequency.exponentialRampToValueAtTime(90,actx.currentTime+.06);
