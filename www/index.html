@@ -5,152 +5,168 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Hamster Empire</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-tap-highlight-color:transparent;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
-body{background:radial-gradient(circle at 50% 15%,#6a1b9a 0%,#240b36 50%,#0d0415 100%);color:#fff;height:100vh;display:flex;flex-direction:column;overflow:hidden;transition:background .3s}
-body.cipher-on{background:radial-gradient(circle at 50% 20%,#8b0000 0%,#2b0000 60%,#0d0000 100%)}
-.top{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 14px 6px}
-.box{background:rgba(255,255,255,.1);backdrop-filter:blur(10px);border:1px solid rgba(255,215,0,.28);border-radius:14px;padding:7px 4px;text-align:center}
-.lbl{font-size:10px;color:#e0c3fc;margin-bottom:2px}
+*{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-tap-highlight-color:transparent;font-family:sans-serif}
+body{background:radial-gradient(circle at 50% 18%,#6a1b9a 0%,#240b36 48%,#0f0518 100%);color:#fff;height:100vh;display:flex;flex-direction:column;overflow:hidden}
+.top{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px 14px 6px}
+.box{background:rgba(255,255,255,.1);border:1px solid rgba(255,215,0,.3);border-radius:14px;padding:8px 4px;text-align:center}
+.lbl{font-size:10px;color:#e0c3fc;margin-bottom:3px}
 .val{font-size:13px;font-weight:800;color:#ffd700}
-.bal{text-align:center;font-size:38px;font-weight:900;margin:6px 0 2px;text-shadow:0 0 22px rgba(255,215,0,.55)}
-.bar-wrap{padding:0 20px 8px}
-.bar-head{display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:#e0c3fc;margin-bottom:4px}
-.bar-bg{height:8px;background:rgba(255,255,255,.14);border-radius:99px;overflow:hidden}
-.bar-fill{height:100%;width:0%;background:linear-gradient(90deg,#ff007f,#ff8c00,#ffd700);transition:width .25s}
-.morse-box{display:none;margin:0 16px 6px;padding:8px 12px;background:rgba(255,0,0,.22);border:1px solid #ff4d4d;border-radius:12px;text-align:center;font-size:13px;font-weight:800;letter-spacing:2px}
-.morse-box.show{display:block}
-.scr{flex:1;display:none;flex-direction:column;overflow-y:auto;padding:0 14px 86px}
+.bal{text-align:center;font-size:38px;font-weight:900;margin:10px 0;text-shadow:0 0 20px rgba(255,215,0,.5)}
+.bar-wrap{padding:0 20px 10px}
+.bar-bg{height:9px;background:rgba(255,255,255,.14);border-radius:99px;overflow:hidden}
+.bar-fill{height:100%;width:0%;background:linear-gradient(90deg,#ff007f,#ff8c00,#ffd700)}
+.scr{flex:1;display:none;flex-direction:column;overflow-y:auto;padding:0 14px 90px}
 .scr.act{display:flex}
 .tap-box{flex:1;display:flex;align-items:center;justify-content:center}
-.ring{width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,#ff8c00 0%,#8e2de2 62%,#240b36 100%);border:4px solid #ffd700;box-shadow:0 0 50px rgba(255,140,0,.6),inset 0 0 30px rgba(255,215,0,.45);display:flex;align-items:center;justify-content:center;font-size:112px;cursor:pointer;transition:transform .07s,box-shadow .3s}
-.ring.turbo{border-color:#00ffcc;box-shadow:0 0 65px #00ffcc,inset 0 0 35px #00ffcc}
+.ring{width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,#ff8c00 0%,#8e2de2 62%,#240b36 100%);border:4px solid #ffd700;box-shadow:0 0 45px rgba(255,140,0,.6);display:flex;align-items:center;justify-content:center;font-size:115px;cursor:pointer;transition:transform .07s}
 .ring:active{transform:scale(.92)}
-.nrg{display:flex;justify-content:space-between;padding:6px 8px;font-weight:800;font-size:15px}
-.sec-lbl{font-size:13px;font-weight:800;color:#ffd700;margin:10px 0 4px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
-.card{background:rgba(255,255,255,.1);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:11px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
-.card.ok{border-color:#ffd700;background:rgba(255,215,0,.13);box-shadow:0 0 12px rgba(255,215,0,.2)}
-.combo-bar{background:rgba(255,215,0,.12);border:1px solid rgba(255,215,0,.35);border-radius:14px;padding:10px;margin-top:6px;display:flex;justify-content:space-between;align-items:center}
-.combo-slots{display:flex;gap:6px}
-.slot{width:34px;height:34px;border-radius:9px;background:rgba(0,0,0,.35);border:1px dashed #ffd700;display:flex;align-items:center;justify-content:center;font-size:18px}
-.slot.done{background:linear-gradient(135deg,#ff8c00,#ffd700);border-style:solid;color:#240b36;font-weight:900}
-.nav{position:fixed;bottom:10px;left:12px;right:12px;height:62px;background:rgba(36,11,54,.94);backdrop-filter:blur(12px);border:1px solid rgba(255,215,0,.3);border-radius:18px;display:grid;grid-template-columns:repeat(4,1fr);padding:5px;gap:4px}
-.nbtn{background:none;border:none;color:#d8b4e2;font-size:11px;font-weight:700;border-radius:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
-.nbtn.act{background:linear-gradient(135deg,#ff007f,#ff8c00);color:#fff;box-shadow:0 4px 12px rgba(255,0,127,.4)}
-.flt{position:fixed;font-size:26px;font-weight:900;color:#ffd700;text-shadow:0 0 12px rgba(255,140,0,.9);pointer-events:none;animation:up .7s forwards;z-index:50}
-@keyframes up{to{opacity:0;transform:translateY(-85px) scale(1.2)}}
-.modal{position:fixed;inset:0;background:rgba(10,3,20,.85);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px;z-index:100}
+.nrg{display:flex;justify-content:space-between;padding:8px;font-weight:800;font-size:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.card{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px;cursor:pointer}
+.card.ok{border-color:#ffd700;background:rgba(255,215,0,.14)}
+.nav{position:fixed;bottom:12px;left:14px;right:14px;height:62px;background:#240b36;border:1px solid rgba(255,215,0,.3);border-radius:18px;display:grid;grid-template-columns:repeat(3,1fr);padding:5px}
+.nbtn{background:none;border:none;color:#d8b4e2;font-size:12px;font-weight:700;border-radius:12px;cursor:pointer}
+.nbtn.act{background:linear-gradient(135deg,#ff007f,#ff8c00);color:#fff}
+.flt{position:fixed;font-size:24px;font-weight:900;color:#ffd700;pointer-events:none;animation:up .7s forwards}
+@keyframes up{to{opacity:0;transform:translateY(-80px)}}
+.modal{position:fixed;inset:0;background:rgba(10,3,20,.88);display:none;align-items:center;justify-content:center;padding:20px;z-index:100}
 .modal.show{display:flex}
-.m-box{background:linear-gradient(160deg,#3c1053,#1c072b);border:2px solid #ffd700;border-radius:22px;padding:22px;text-align:center;width:100%;max-width:320px;box-shadow:0 0 40px rgba(255,215,0,.35)}
-.m-btn{margin-top:16px;width:100%;padding:13px;border:none;border-radius:14px;background:linear-gradient(90deg,#ff007f,#ff8c00,#ffd700);color:#fff;font-size:16px;font-weight:900;cursor:pointer}
+.m-box{background:#2c0b42;border:2px solid #ffd700;border-radius:20px;padding:22px;text-align:center;width:100%;max-width:310px}
+.m-btn{margin-top:15px;width:100%;padding:12px;border:none;border-radius:12px;background:linear-gradient(90deg,#ff007f,#ff8c00);color:#fff;font-size:16px;font-weight:900;cursor:pointer}
 </style>
 </head>
 <body>
 <div class="top">
   <div class="box"><div class="lbl">За тап</div><div class="val">+<span id="v-tap">1</span></div></div>
-  <div class="box"><div class="lbl">До след. лиги</div><div class="val" id="v-next">5K</div></div>
+  <div class="box"><div class="lbl">Лига</div><div class="val" id="v-lg">Bronze</div></div>
   <div class="box"><div class="lbl">В час</div><div class="val">+<span id="v-pph">0</span></div></div>
 </div>
 <div class="bal">🪙 <span id="v-bal">0</span></div>
-<div class="bar-wrap">
-  <div class="bar-head"><span id="v-lg">Bronze &gt;</span><span id="v-step">1 / 7</span></div>
-  <div class="bar-bg"><div class="bar-fill" id="v-bar"></div></div>
-</div>
-<div class="morse-box" id="morse-ui">ШИФР: <span id="morse-seq"></span> (Жми быстро • или держи —)</div>
+<div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" id="v-bar"></div></div></div>
 <div class="scr act" id="s-1">
   <div class="tap-box"><div class="ring" id="btn-tap">🐹</div></div>
-  <div class="nrg"><div>⚡ <span id="v-nrg">1000</span> / <span id="v-max">1000</span></div><div id="turbo-lbl" style="color:#ffd700">Hamster Empire</div></div>
+  <div class="nrg"><div>⚡ <span id="v-nrg">1000</span> / <span id="v-max">1000</span></div><div style="color:#ffd700">Hamster Empire</div></div>
 </div>
-<div class="scr" id="s-2">
-  <div class="combo-bar">
-    <div><b style="font-size:13px;color:#ffd700">Комбо дня (+3 000 🪙)</b><br><small style="color:#e0c3fc">Прокачай 3 тайные карточки</small></div>
-    <div class="combo-slots" id="combo-ui"></div>
-  </div>
-  <div class="grid" id="list-mine"></div>
-</div>
+<div class="scr" id="s-2"><div class="grid" id="list-mine"></div></div>
 <div class="scr" id="s-3"><div class="grid" id="list-boost"></div></div>
-<div class="scr" id="s-4">
-  <div class="sec-lbl">Ежедневные задания</div>
-  <div class="grid" id="list-earn"></div>
-  <div class="sec-lbl">Образы Хомяка</div>
-  <div class="grid" id="list-skins"></div>
-</div>
 <div class="nav">
-  <button class="nbtn act" id="nb-1" onclick="tab(1)"><span style="font-size:18px">🐹</span>Биржа</button>
-  <button class="nbtn" id="nb-2" onclick="tab(2)"><span style="font-size:18px">⛏️</span>Майнинг</button>
-  <button class="nbtn" id="nb-3" onclick="tab(3)"><span style="font-size:18px">🚀</span>Бусты</button>
-  <button class="nbtn" id="nb-4" onclick="tab(4)"><span style="font-size:18px">🎁</span>Бонусы</button>
+  <button class="nbtn act" onclick="tab(1,this)">🐹 Биржа</button>
+  <button class="nbtn" onclick="tab(2,this)">⛏️ Майнинг</button>
+  <button class="nbtn" onclick="tab(3,this)">🚀 Бусты</button>
 </div>
 <div class="modal" id="off-modal">
   <div class="m-box">
-    <div style="font-size:44px;margin-bottom:8px">💰</div>
-    <h2 style="margin-bottom:6px">С возвращением!</h2>
-    <p style="font-size:13px;color:#e0c3fc">Пока тебя не было, биржа работала:</p>
-    <div style="font-size:28px;font-weight:900;color:#ffd700;margin:12px 0" id="off-val">+0 🪙</div>
-    <p style="font-size:11px;color:#d8b4e2">Энергия полностью восстановлена!</p>
-    <button class="m-btn" onclick="closeModal()">Забрать монеты</button>
+    <div style="font-size:40px">💰</div>
+    <h3 style="margin:8px 0">С возвращением!</h3>
+    <p style="font-size:13px;color:#e0c3fc">Накоплено пока тебя не было:</p>
+    <div style="font-size:26px;font-weight:900;color:#ffd700;margin:10px 0" id="off-val">+0 🪙</div>
+    <p style="font-size:12px;color:#d8b4e2">Энергия тоже восстановилась!</p>
+    <button class="m-btn" onclick="closeM()">Забрать</button>
   </div>
 </div>
 <script>
-const today = new Date().toDateString();
-let d = JSON.parse(localStorage.getItem('he_v11')) || {
+let d = JSON.parse(localStorage.getItem('he_final')) || {
   c:0, tot:0, tap:1, nrg:1000, max:1000, pph:0,
-  u:Array.of(0,0,0,0,0,0,0,0), b:Array.of(1,1),
-  last:Date.now(), day:today, freeNrg:2, turboCnt:1,
-  dailyDone:false, cipherDone:false, comboFound:Array.of(),
-  skin:'🐹', ownedSkins:Array.of('🐹')
+  u0:0, u1:0, u2:0, u3:0, u4:0, u5:0,
+  b0:1, b1:1, last:Date.now()
 };
-if(d.day !== today){
-  d.day = today; d.freeNrg = 2; d.turboCnt = 1;
-  d.dailyDone = false; d.cipherDone = false; d.comboFound = Array.of();
-}
-const mines = Array.of(
-  {n:'Фан-токены',ic:'🪙',c:100,p:140},{n:'Стейкинг',ic:'📈',c:350,p:360},
-  {n:'Торговые пары',ic:'💱',c:850,p:780},{n:'Верификация',ic:'🪪',c:1700,p:1500},
-  {n:'PR и Реклама',ic:'📣',c:3500,p:2900},{n:'IT-Команда',ic:'💻',c:7000,p:5600},
-  {n:'Киберзащита',ic:'🛡️',c:14000,p:10500},{n:'Хомяк CEO',ic:'👑',c:30000,p:23000}
-);
-const skins = Array.of(
-  {ic:'🐹',n:'Классик',c:0},{ic:'🕶️',n:'Босс-Хомяк',c:15000},
-  {ic:'🤖',n:'Кибер-Хомяк',c:75000},{ic:'👑',n:'Король Империи',c:250000}
-);
-const lgs = Array.of(
-  {n:'Bronze',min:0,nx:5000},{n:'Silver',min:5000,nx:25000},{n:'Gold',min:25000,nx:100000},
-  {n:'Platinum',min:100000,nx:500000},{n:'Diamond',min:500000,nx:2000000},
-  {n:'Master',min:2000000,nx:10000000},{n:'Grandmaster',min:10000000,nx:50000000}
-);
-const daySeed = new Date().getDate();
-const secretCombo = Array.of(daySeed % 8, (daySeed + 3) % 8, (daySeed + 5) % 8);
-const targetMorse = "- --- .--.";
-let cipherMode = false, morseInput = "", pressStart = 0, morseTimer = null, turboEnd = 0;
-
-function getEl(arr, idx){ return arr.slice(idx, idx + 1).pop(); }
-
-function calcOffline(){
-  const now = Date.now();
-  const sec = Math.floor((now - d.last) / 1000);
+function checkOffline(){
+  let now = Date.now();
+  let sec = Math.floor((now - d.last) / 1000);
   if(sec > 10){
-    const cappedSec = Math.min(10800, sec);
-    const earned = Math.floor((d.pph / 3600) * cappedSec);
+    let cap = Math.min(10800, sec);
+    let earn = Math.floor((d.pph / 3600) * cap);
     d.nrg = Math.min(d.max, d.nrg + sec * 3);
-    if(earned > 0){
-      d.c += earned; d.tot += earned;
-      document.getElementById('off-val').textContent = '+' + fmt(earned) + ' 🪙';
+    if(earn > 0){
+      d.c += earn; d.tot += earn;
+      document.getElementById('off-val').textContent = '+' + earn + ' 🪙';
       document.getElementById('off-modal').classList.add('show');
     }
   }
   d.last = now;
 }
-function closeModal(){ document.getElementById('off-modal').classList.remove('show'); upd(); }
-function fmt(n){
-  if(n>=1e9)return(n/1e9).toFixed(2)+'B';
-  if(n>=1e6)return(n/1e6).toFixed(2)+'M';
-  if(n>=1e3)return(n/1e3).toFixed(1)+'K';
-  return Math.floor(n).toLocaleString('ru-RU');
+function closeM(){ document.getElementById('off-modal').classList.remove('show'); upd(); }
+function tapAct(x,y){
+  if(d.nrg < d.tap) return;
+  d.nrg -= d.tap; d.c += d.tap; d.tot += d.tap;
+  let f = document.createElement('div'); f.className = 'flt'; f.textContent = '+' + d.tap;
+  f.style.left = (x - 15) + 'px'; f.style.top = (y - 25) + 'px';
+  document.body.appendChild(f);
+  setTimeout(function(){ f.remove(); }, 700);
+  upd();
 }
-let actx=null;
-function beep(freq){
-  try{
-    if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();
-    if(actx.state==='suspended')actx.resume();
-    let o=actx.createOscillator(),g=actx.createGain();
+const bTap = document.getElementById('btn-tap');
+bTap.ontouchstart = function(e){
+  e.preventDefault();
+  for(let i = 0; i < e.changedTouches.length; i++){
+    let t = e.changedTouches.item(i);
+    tapAct(t.clientX, t.clientY);
+  }
+};
+bTap.onmousedown = function(e){ tapAct(e.clientX, e.clientY); };
+function buyM(i){
+  let c = 0, p = 0;
+  if(i===0){ c=Math.floor(100*Math.pow(1.45,d.u0)); p=Math.floor(120*Math.pow(1.15,d.u0)); if(d.c>=c){d.c-=c;d.pph+=p;d.u0++;} }
+  if(i===1){ c=Math.floor(350*Math.pow(1.45,d.u1)); p=Math.floor(320*Math.pow(1.15,d.u1)); if(d.c>=c){d.c-=c;d.pph+=p;d.u1++;} }
+  if(i===2){ c=Math.floor(800*Math.pow(1.45,d.u2)); p=Math.floor(700*Math.pow(1.15,d.u2)); if(d.c>=c){d.c-=c;d.pph+=p;d.u2++;} }
+  if(i===3){ c=Math.floor(2000*Math.pow(1.45,d.u3)); p=Math.floor(1600*Math.pow(1.15,d.u3)); if(d.c>=c){d.c-=c;d.pph+=p;d.u3++;} }
+  if(i===4){ c=Math.floor(5000*Math.pow(1.45,d.u4)); p=Math.floor(3800*Math.pow(1.15,d.u4)); if(d.c>=c){d.c-=c;d.pph+=p;d.u4++;} }
+  if(i===5){ c=Math.floor(15000*Math.pow(1.45,d.u5)); p=Math.floor(11000*Math.pow(1.15,d.u5)); if(d.c>=c){d.c-=c;d.pph+=p;d.u5++;} }
+  rMine(); upd();
+}
+function buyB(t){
+  if(t===0){
+    let c = Math.floor(200 * Math.pow(2.2, d.b0 - 1));
+    if(d.c >= c){ d.c -= c; d.b0++; d.tap++; }
+  } else {
+    let c = Math.floor(250 * Math.pow(2.2, d.b1 - 1));
+    if(d.c >= c){ d.c -= c; d.b1++; d.max += 500; d.nrg = d.max; }
+  }
+  rBoost(); upd();
+}
+function makeCard(i, name, prof, lvl, cost){
+  return '<div class="card ' + (d.c>=cost?'ok':'') + '" onclick="buyM(' + i + ')"><b>' + name + '</b><br><small style="color:#e0c3fc">+' + prof + '/ч • ур.' + lvl + '</small><br><span style="color:#ffd700">🪙 ' + cost + '</span></div>';
+}
+function rMine(){
+  document.getElementById('list-mine').innerHTML =
+    makeCard(0, 'Фан-токены', Math.floor(120*Math.pow(1.15,d.u0)), d.u0, Math.floor(100*Math.pow(1.45,d.u0))) +
+    makeCard(1, 'Стейкинг', Math.floor(320*Math.pow(1.15,d.u1)), d.u1, Math.floor(350*Math.pow(1.45,d.u1))) +
+    makeCard(2, 'Торговые пары', Math.floor(700*Math.pow(1.15,d.u2)), d.u2, Math.floor(800*Math.pow(1.45,d.u2))) +
+    makeCard(3, 'Реклама', Math.floor(1600*Math.pow(1.15,d.u3)), d.u3, Math.floor(2000*Math.pow(1.45,d.u3))) +
+    makeCard(4, 'IT-Команда', Math.floor(3800*Math.pow(1.15,d.u4)), d.u4, Math.floor(5000*Math.pow(1.45,d.u4))) +
+    makeCard(5, 'Хомяк CEO', Math.floor(11000*Math.pow(1.15,d.u5)), d.u5, Math.floor(15000*Math.pow(1.45,d.u5)));
+}
+function rBoost(){
+  let c1 = Math.floor(200 * Math.pow(2.2, d.b0 - 1));
+  let c2 = Math.floor(250 * Math.pow(2.2, d.b1 - 1));
+  document.getElementById('list-boost').innerHTML =
+    '<div class="card ' + (d.c>=c1?'ok':'') + '" onclick="buyB(0)"><b>Multitap</b><br><small style="color:#e0c3fc">+1 за тап • ур.' + d.b0 + '</small><br><span style="color:#ffd700">🪙 ' + c1 + '</span></div>' +
+    '<div class="card ' + (d.c>=c2?'ok':'') + '" onclick="buyB(1)"><b>Энергия</b><br><small style="color:#e0c3fc">+500 лимит • ур.' + d.b1 + '</small><br><span style="color:#ffd700">🪙 ' + c2 + '</span></div>';
+}
+function tab(n, el){
+  document.getElementById('s-1').classList.toggle('act', n===1);
+  document.getElementById('s-2').classList.toggle('act', n===2);
+  document.getElementById('s-3').classList.toggle('act', n===3);
+  let btns = document.querySelectorAll('.nbtn');
+  for(let i = 0; i < btns.length; i++){ btns.item(i).classList.remove('act'); }
+  el.classList.add('act');
+  if(n===2) rMine();
+  if(n===3) rBoost();
+}
+function upd(){
+  document.getElementById('v-bal').textContent = Math.floor(d.c);
+  document.getElementById('v-tap').textContent = d.tap;
+  document.getElementById('v-pph').textContent = d.pph;
+  document.getElementById('v-nrg').textContent = Math.floor(d.nrg);
+  document.getElementById('v-max').textContent = d.max;
+  let lg = 'Bronze';
+  if(d.tot >= 5000) lg = 'Silver';
+  if(d.tot >= 25000) lg = 'Gold';
+  if(d.tot >= 100000) lg = 'Platinum';
+  if(d.tot >= 500000) lg = 'Diamond';
+  document.getElementById('v-lg').textContent = lg;
+  document.getElementById('v-bar').style.width = ((d.tot % 5000) / 50) + '%';
+  d.last = Date.now();
+  localStorage.setItem('he_final', JSON.stringify(d));
+}
+checkOffline();
