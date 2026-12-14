@@ -57,12 +57,10 @@ body.cipher-on{background:radial-gradient(circle at 50% 20%,#8b0000 0%,#2b0000 6
   <div class="bar-bg"><div class="bar-fill" id="v-bar"></div></div>
 </div>
 <div class="morse-box" id="morse-ui">ШИФР: <span id="morse-seq"></span> (Жми быстро • или держи —)</div>
-
 <div class="scr act" id="s-1">
   <div class="tap-box"><div class="ring" id="btn-tap">🐹</div></div>
   <div class="nrg"><div>⚡ <span id="v-nrg">1000</span> / <span id="v-max">1000</span></div><div id="turbo-lbl" style="color:#ffd700">Hamster Empire</div></div>
 </div>
-
 <div class="scr" id="s-2">
   <div class="combo-bar">
     <div><b style="font-size:13px;color:#ffd700">Комбо дня (+3 000 🪙)</b><br><small style="color:#e0c3fc">Прокачай 3 тайные карточки</small></div>
@@ -70,7 +68,6 @@ body.cipher-on{background:radial-gradient(circle at 50% 20%,#8b0000 0%,#2b0000 6
   </div>
   <div class="grid" id="list-mine"></div>
 </div>
-
 <div class="scr" id="s-3"><div class="grid" id="list-boost"></div></div>
 <div class="scr" id="s-4">
   <div class="sec-lbl">Ежедневные задания</div>
@@ -78,14 +75,12 @@ body.cipher-on{background:radial-gradient(circle at 50% 20%,#8b0000 0%,#2b0000 6
   <div class="sec-lbl">Образы Хомяка</div>
   <div class="grid" id="list-skins"></div>
 </div>
-
 <div class="nav">
   <button class="nbtn act" id="nb-1" onclick="tab(1)"><span style="font-size:18px">🐹</span>Биржа</button>
   <button class="nbtn" id="nb-2" onclick="tab(2)"><span style="font-size:18px">⛏️</span>Майнинг</button>
   <button class="nbtn" id="nb-3" onclick="tab(3)"><span style="font-size:18px">🚀</span>Бусты</button>
   <button class="nbtn" id="nb-4" onclick="tab(4)"><span style="font-size:18px">🎁</span>Бонусы</button>
 </div>
-
 <div class="modal" id="off-modal">
   <div class="m-box">
     <div style="font-size:44px;margin-bottom:8px">💰</div>
@@ -96,40 +91,38 @@ body.cipher-on{background:radial-gradient(circle at 50% 20%,#8b0000 0%,#2b0000 6
     <button class="m-btn" onclick="closeModal()">Забрать монеты</button>
   </div>
 </div>
-
 <script>
 const today = new Date().toDateString();
-let d = JSON.parse(localStorage.getItem('he_v8')) || {
+let d = JSON.parse(localStorage.getItem('he_v10')) || {
   c:0, tot:0, tap:1, nrg:1000, max:1000, pph:0,
-  u:new Array(0,0,0,0,0,0,0,0), b:new Array(1,1),
+  u:[0,0,0,0,0,0,0,0], b:[1,1],
   last:Date.now(), day:today, freeNrg:2, turboCnt:1,
-  dailyDone:false, cipherDone:false, comboFound:new Array(),
-  skin:'🐹', ownedSkins:new Array('🐹')
+  dailyDone:false, cipherDone:false, comboFound:[],
+  skin:'🐹', ownedSkins:['🐹']
 };
 if(d.day !== today){
   d.day = today; d.freeNrg = 2; d.turboCnt = 1;
-  d.dailyDone = false; d.cipherDone = false; d.comboFound = new Array();
+  d.dailyDone = false; d.cipherDone = false; d.comboFound = [];
 }
-const mines = new Array(
+const mines = [
   {n:'Фан-токены',ic:'🪙',c:100,p:140},{n:'Стейкинг',ic:'📈',c:350,p:360},
   {n:'Торговые пары',ic:'💱',c:850,p:780},{n:'Верификация',ic:'🪪',c:1700,p:1500},
   {n:'PR и Реклама',ic:'📣',c:3500,p:2900},{n:'IT-Команда',ic:'💻',c:7000,p:5600},
   {n:'Киберзащита',ic:'🛡️',c:14000,p:10500},{n:'Хомяк CEO',ic:'👑',c:30000,p:23000}
-);
-const skins = new Array(
+];
+const skins = [
   {ic:'🐹',n:'Классик',c:0},{ic:'🕶️',n:'Босс-Хомяк',c:15000},
   {ic:'🤖',n:'Кибер-Хомяк',c:75000},{ic:'👑',n:'Король Империи',c:250000}
-);
-const lgs = new Array(
+];
+const lgs = [
   {n:'Bronze',min:0,nx:5000},{n:'Silver',min:5000,nx:25000},{n:'Gold',min:25000,nx:100000},
   {n:'Platinum',min:100000,nx:500000},{n:'Diamond',min:500000,nx:2000000},
   {n:'Master',min:2000000,nx:10000000},{n:'Grandmaster',min:10000000,nx:50000000}
-);
+];
 const daySeed = new Date().getDate();
-const secretCombo = new Array(daySeed % 8, (daySeed + 3) % 8, (daySeed + 5) % 8);
+const secretCombo = [daySeed % 8, (daySeed + 3) % 8, (daySeed + 5) % 8];
 const targetMorse = "- --- .--.";
 let cipherMode = false, morseInput = "", pressStart = 0, morseTimer = null, turboEnd = 0;
-
 function calcOffline(){
   const now = Date.now();
   const sec = Math.floor((now - d.last) / 1000);
@@ -159,3 +152,4 @@ function beep(freq){
     if(actx.state==='suspended')actx.resume();
     let o=actx.createOscillator(),g=actx.createGain();
     o.type='triangle';o.frequency.setValueAtTime(freq||280,actx.currentTime);
+    o.frequency.exponentialRampToValueAtTime(90,actx.currentTime+.06);
